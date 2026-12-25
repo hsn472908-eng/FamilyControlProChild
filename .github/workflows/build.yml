@@ -31,7 +31,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.5'
-
+      - name: Show foreground XML
+        run: cat app/src/main/res/drawable/ic_launcher_foreground.xml
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --max-workers=1
 
