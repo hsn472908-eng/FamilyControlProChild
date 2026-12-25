@@ -37,6 +37,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      # --- هذا هو الجزء الرئيسي الذي تم تحديثه ---
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+      # -------------------------------------------
+
       - name: Install Gradle 8.5
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.5-bin.zip
