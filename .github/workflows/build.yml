@@ -18,12 +18,14 @@ jobs:
           if [ -f "FamilyControlProChild.zip" ]; then
             unzip -qo FamilyControlProChild.zip
           fi
-          BAD="app/src/main/res/ drawable"
-          if [ -d "$BAD" ]; then
-            mkdir -p app/src/main/res/drawable
-            mv "$BAD"/* app/src/main/res/drawable/
-            rmdir "$BAD"
-          fi
+          RES=app/src/main/res
+          mkdir -p /tmp/icons
+          find $RES -name "ic_launcher_*ground.xml" -exec mv {} /tmp/icons/ \;
+          find $RES -mindepth 1 -type d -empty -delete
+          mkdir -p $RES/drawable
+          mv /tmp/icons/*.xml $RES/drawable/
+          echo "--- folders ---"
+          find $RES -type d | LC_ALL=C cat -A
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
