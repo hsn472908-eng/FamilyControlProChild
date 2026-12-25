@@ -34,7 +34,11 @@ jobs:
 
       - name: Check icon files
         run: find . -name "ic_launcher*"
-
+      - name: Debug project
+        run: |
+          cat app/build.gradle* || true
+          find app/src -path "*res*" -type f | sort
+          head -n 12 app/src/main/res/drawable/ic_launcher_background.xml
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --max-workers=1
 
