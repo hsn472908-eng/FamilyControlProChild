@@ -16,7 +16,7 @@ jobs:
       - name: Extract project zip if present
         run: |
           if [ -f "FamilyControlProChild.zip" ]; then
-            unzip -q FamilyControlProChild.zip
+            unzip -qo FamilyControlProChild.zip
           fi
 
       - name: Set up JDK 17
